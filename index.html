@@ -572,6 +572,7 @@ ol { list-style: none; margin: 0; padding: 0; }
     <div class="bar" id="sgBarBox" hidden><i id="sgBar"></i></div>
     <p class="small" id="sgStateSmall"></p>
     <button type="button" class="sgbig" id="sgStart" hidden>Start listening</button>
+    <button type="button" class="sgsmall" id="sgPause" hidden>Pause listening</button>
     <button type="button" class="sgsmall" id="sgSayBtn2" hidden>Not finding it? Say the shabad</button>
   </div>
   <div class="sgfaint" id="sgFaint"><span class="dot"></span><span id="sgFaintText"></span></div>
@@ -1310,6 +1311,7 @@ function sgSync() {
   $("sgBarBox").hidden = mode !== "loading";
   $("sgBar").style.width = Math.round((pct("asr") + pct("engine")) / 2) + "%";
   $("sgStart").hidden = mode !== "idle";
+  $("sgPause").hidden = mode !== "listening";
   if (mode === "listening") { if (!SG.sayT && !SG.sayHint) SG.sayT = setTimeout(() => { SG.sayT = 0; SG.sayHint = true; sgSync(); }, 60000); }
   else { clearTimeout(SG.sayT); SG.sayT = 0; SG.sayHint = false; }
   $("sgSayBtn2").hidden = mode !== "listening" || !SG.sayHint;
@@ -1534,6 +1536,7 @@ $("dispTr").onchange = () => { PREF.tr = $("dispTr").checked; savePref(); render
 $("dispReset").onclick = () => { PREF.gs = PREF.es = PREF.ns = PREF.size = 100; savePref(); dispSync(); sgSync(); sgFit(); };
 $("sgRoman").onclick = () => { PREF.tr = !PREF.tr; savePref(); renderSangat(); };
 $("sgFullBtn").onclick = openFull;
+$("sgPause").onclick = () => { if (MIC.on) stopPhoneMic(true); else if (LOCAL.player) stopTry(); };
 $("sgStopF").onclick = () => { if (MIC.on) stopPhoneMic(true); else if (LOCAL.player) stopTry(); else $("listen").click(); };
 $("sgRestart").onclick = () => {          // the screen is cleared, what was heard is forgotten, and it listens afresh
   AUTO.hist = []; AUTO.key = null; AUTO.until = 0; $("sgAuto").hidden = true; banner("");
