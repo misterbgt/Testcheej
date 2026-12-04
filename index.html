@@ -256,7 +256,8 @@ ol { list-style: none; margin: 0; padding: 0; }
 .sangat .msg { font-family: var(--gur); font-size: calc(var(--u) * .2 * var(--fit)); color: #F2A33A; margin: 0; }
 .sangat .msgtext { font-family: var(--ui); font-size: calc(var(--u) * .1 * var(--fit)); color: #FFFFFF; margin: 0; }
 .sangat img { max-width: 100%; max-height: 70%; object-fit: contain; align-self: center; }
-.sgbreak { flex-basis: 100%; height: 0; }
+.sgbreak, .sgbreak2 { flex-basis: 100%; height: 0; }
+#sgCopy { z-index: 9; }                              /* above the full shabad list too */
 @media (min-aspect-ratio: 3/2) { .sgbreak { display: none; } }
 .sgfaint { position: absolute; top: calc(var(--u) * .03 + var(--st, 0px)); left: 0; right: 0; text-align: center; color: #6F82A3; font-size: max(11px, calc(var(--u) * .028)); z-index: 1; pointer-events: none; transition: opacity .35s; }
 .sgfaint .dot { display: inline-block; width: 6px; height: 6px; margin-right: 6px; vertical-align: 1px; }
@@ -586,6 +587,9 @@ ol { list-style: none; margin: 0; padding: 0; }
     <button type="button" class="sgbtn" id="sgFullBtn">Full shabad</button>
     <button type="button" class="sgbtn" id="sgRoman" aria-pressed="false">Roman</button>
     <button type="button" class="sgbtn" id="sgSayBtn">Say the shabad</button>
+    <span class="sgbreak2" id="sgBreak2" hidden></span>
+    <button type="button" class="sgbtn" id="sgStopF" hidden>Stop following</button>
+    <button type="button" class="sgbtn" id="sgRestart" hidden>Restart</button>
   </div>
   <div class="sgwhere" id="sgWhere"></div>
   <div class="sgauto" id="sgAuto" hidden role="status"><span id="sgAutoText"></span><button type="button" id="sgAutoUndo">Undo</button></div>
@@ -609,7 +613,7 @@ ol { list-style: none; margin: 0; padding: 0; }
     </div>
   </div>
   <div class="sgfull" id="sgFull" hidden role="dialog" aria-label="Full shabad">
-    <div class="sgfullhead"><span id="sgFullTitle"></span><button type="button" class="sgbtn" id="sgFullClose">Close</button></div>
+    <div class="sgfullhead"><span id="sgFullTitle"></span><button type="button" class="sgbtn" id="sgFullShare">Share</button><button type="button" class="sgbtn" id="sgFullClose">Close</button></div>
     <div class="sgfulllist" id="sgFullList"></div>
   </div>
   <div class="sgtoast" id="sgToast" hidden></div>
@@ -1154,7 +1158,7 @@ function renderCast(m) {
 function receive(m) {
   if (m.type === "cast") renderCast(m);
   if (m.type === "screen_msg") { S.msg = m.msg; S.recentImages = m.recent_images || []; S.recentTexts = m.recent_texts || []; renderMsg(); }
-  if (m.type === "notice" && m.message) { const msg = m.message; banner(msg); setTimeout(() => { if ($("banner").textContent === msg) banner(""); }, 15000); }
+  if (m.type === "notice" && m.message && !/Press Back \(B\)/.test(m.message)) { const msg = m.message; banner(msg); setTimeout(() => { if ($("banner").textContent === msg) banner(""); }, 15000); }
   if (m.type === "you") { MIC.id = m.id; }
   if (m.type === "mic") {
     MIC.owner = m; MIC.httpsPort = m.https_port;
@@ -1284,6 +1288,7 @@ function savePref() { try { localStorage.setItem("gas-prefs", JSON.stringify(PRE
 function renderSangat() {
   if ($("sangat").hidden) return;
   renderSangatBody();
+  followFull();
   sgSync();
   sgFit();
 }
@@ -1320,6 +1325,8 @@ function sgSync() {
   $("sgHold").setAttribute("aria-pressed", String(held)); $("sgHoldText").textContent = $("holdText").textContent;
   for (const id of ["sgHold", "sgPrev", "sgNext", "sgFullBtn"]) $(id).disabled = !S.found;
   $("sgRoman").setAttribute("aria-pressed", String(PREF.tr));
+  for (const id of ["sgStopF", "sgRestart", "sgBreak2"]) $(id).hidden = !S.found;
+  $("sgStopF").textContent = hearing ? "Stop following" : "Follow again"; $("sgStopF").setAttribute("aria-pressed", String(!hearing));
   $("sgStage").style.setProperty("--sz", (PREF.size / 100).toFixed(2));
   $("sgStage").style.setProperty("--gs", (PREF.gs / 100).toFixed(2)); $("sgStage").style.setProperty("--es", (PREF.es / 100).toFixed(2)); $("sgStage").style.setProperty("--ns", (PREF.ns / 100).toFixed(2));
   const light = PREF.theme === "light" || (PREF.theme === "auto" && matchMedia("(prefers-color-scheme: light)").matches);
@@ -1371,14 +1378,20 @@ let lpTimer = 0, lpX = 0, lpY = 0;
 $("sgBody").addEventListener("pointerdown", (e) => {
   if (!S.found || (S.msg && S.msg.screens)) return;
   lpX = e.clientX; lpY = e.clientY; clearTimeout(lpTimer);
-  lpTimer = setTimeout(() => { lpTimer = 0; SG.suppress = true; $("sgCopy").hidden = false; if (navigator.vibrate) navigator.vibrate(10); }, 550);
+  lpTimer = setTimeout(() => { lpTimer = 0; SG.suppress = true; SG.copyAt = null; $("sgCopy").hidden = false; if (navigator.vibrate) navigator.vibrate(10); }, 550);
 });
 ["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("sgBody").addEventListener(ev, () => { clearTimeout(lpTimer); lpTimer = 0; }));
 $("sgBody").addEventListener("pointermove", (e) => { if (lpTimer && Math.abs(e.clientX - lpX) + Math.abs(e.clientY - lpY) > 12) { clearTimeout(lpTimer); lpTimer = 0; } });
 $("sangat").addEventListener("contextmenu", (e) => e.preventDefault());
 $("sgCopy").addEventListener("click", (e) => { if (e.target === $("sgCopy")) $("sgCopy").hidden = true; });
+// what is copied or shared: the line on the screen, or the one held in the full shabad list
+function copyTarget() {
+  const c = sgCurrent();
+  if (!c.track || SG.copyAt === null || SG.copyAt === undefined || !c.Ls[SG.copyAt]) return c;
+  return Object.assign({}, c, { pos: SG.copyAt, line: c.Ls[SG.copyAt] });
+}
 function copyPayload(kind) {
-  const c = sgCurrent(); if (!c.track) return "";
+  const c = copyTarget(); if (!c.track) return "";
   const { track, pos, Ls, line } = c, ang = line.ang ? `Ang ${line.ang}` : "";
   if (kind === "tuk") return line.g || "";
   if (kind === "en") return [line.g, line.en, ang].filter(Boolean).join("\n");
@@ -1402,7 +1415,7 @@ function wrapLines(ctx, text, maxW) {
   return out;
 }
 async function sharePicture() {
-  const c = sgCurrent(); if (!c.track) return;
+  const c = copyTarget(); if (!c.track) return;
   const { track, line } = c, W = 1080, H = 1350, pad = 90;
   try { await document.fonts.load('64px "Tiro Gurmukhi"', line.g || ""); } catch (e) { /* the system font is used */ }
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -1440,18 +1453,23 @@ $("sgCopy").querySelectorAll("[data-copy]").forEach(b => b.onclick = async () =>
   copyText(copyPayload(b.dataset.copy));
 });
 
-/* the whole shabad on screen: tap a line to go there */
-let fullFrom = 0, fullTo = 0;
+/* the whole shabad on screen: tap a line to go there (the list stays; only Close shuts it), hold a line to copy or share it */
+let fullFrom = 0, fullTo = 0, fullKey = "", fullPos = -1;
 function renderFull() {
   const c = sgCurrent(); if (!c.track) return;
   const { track, pos, Ls } = c, list = $("sgFullList");
   const kids = [];
   const row = (i) => {
-    const l = Ls[i], b = document.createElement("button"); b.type = "button"; b.className = "sgrow" + (i === pos ? " now" : "");
+    const l = Ls[i], b = document.createElement("button"); b.type = "button"; b.className = "sgrow" + (i === pos ? " now" : ""); b.dataset.i = i;
     const g = document.createElement("span"); g.className = "g2"; g.textContent = l.g || ""; b.append(g);
     if (PREF.tr && l.tr) { const t = document.createElement("span"); t.className = "t2"; t.textContent = l.tr; b.append(t); }
     if (S.settings.en !== false && l.en) { const e = document.createElement("span"); e.className = "e2"; e.textContent = l.en; b.append(e); }
-    b.onclick = () => { send({ cmd: "goto", pos: i }); $("sgFull").hidden = true; sgHide(); };
+    let t = 0, x = 0, y = 0, held = false;
+    const stop = () => { clearTimeout(t); t = 0; };
+    b.addEventListener("pointerdown", (e) => { held = false; x = e.clientX; y = e.clientY; stop(); t = setTimeout(() => { held = true; SG.copyAt = i; $("sgCopy").hidden = false; if (navigator.vibrate) navigator.vibrate(10); }, 550); });
+    b.addEventListener("pointermove", (e) => { if (t && Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) stop(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(ev => b.addEventListener(ev, stop));
+    b.onclick = () => { if (held) { held = false; return; } send({ cmd: "goto", pos: i }); };
     return b;
   };
   if (fullFrom > 0) { const m = document.createElement("button"); m.type = "button"; m.className = "sgrow more"; m.textContent = "Earlier lines"; m.onclick = () => { fullFrom = Math.max(0, fullFrom - 100); renderFull(); }; kids.push(m); }
@@ -1459,14 +1477,29 @@ function renderFull() {
   if (fullTo < Ls.length) { const m = document.createElement("button"); m.type = "button"; m.className = "sgrow more"; m.textContent = "Later lines"; m.onclick = () => { fullTo = Math.min(Ls.length, fullTo + 100); renderFull(); }; kids.push(m); }
   list.replaceChildren(...kids);
   $("sgFullTitle").textContent = track.title || track.subtitle || "";
+  fullKey = track.id; fullPos = pos;
+}
+function fullWindow(c) {                   // a shabad: all of it; a long bani: the lines around here
+  fullFrom = Math.max(0, c.pos - 40); fullTo = Math.min(c.Ls.length, c.pos + 60);
+  if (c.Ls.length <= 160) { fullFrom = 0; fullTo = c.Ls.length; }
+}
+function fullScroll(smooth) { const now = $("sgFullList").querySelector(".now"); if (now) now.scrollIntoView({ block: "center", behavior: smooth ? "smooth" : "auto" }); }
+function followFull() {                    // the highlighted line moves as the main display does
+  if ($("sgFull").hidden) return;
+  const c = sgCurrent(); if (!c.track || (c.track.id === fullKey && c.pos === fullPos)) return;
+  if (c.track.id !== fullKey || c.pos < fullFrom || c.pos >= fullTo) { fullWindow(c); renderFull(); }
+  else {
+    fullPos = c.pos;
+    $("sgFullList").querySelectorAll(".sgrow[data-i]").forEach(r => r.classList.toggle("now", +r.dataset.i === c.pos));
+  }
+  fullScroll(true);
 }
 function openFull() {
   const c = sgCurrent(); if (!c.track) return;
-  fullFrom = Math.max(0, c.pos - 40); fullTo = Math.min(c.Ls.length, c.pos + 60);
-  if (c.Ls.length <= 160) { fullFrom = 0; fullTo = c.Ls.length; }       // a shabad: all of it; a long bani: the lines around here
-  $("sgFull").hidden = false; renderFull();
-  const now = $("sgFullList").querySelector(".now"); if (now) now.scrollIntoView({ block: "center" });
+  fullWindow(c);
+  $("sgFull").hidden = false; renderFull(); fullScroll(false);
 }
+$("sgFullShare").onclick = () => { SG.copyAt = null; $("sgCopy").hidden = false; };
 $("sgFullClose").onclick = () => { $("sgFull").hidden = true; };
 
 /* the buttons */
@@ -1501,6 +1534,13 @@ $("dispTr").onchange = () => { PREF.tr = $("dispTr").checked; savePref(); render
 $("dispReset").onclick = () => { PREF.gs = PREF.es = PREF.ns = PREF.size = 100; savePref(); dispSync(); sgSync(); sgFit(); };
 $("sgRoman").onclick = () => { PREF.tr = !PREF.tr; savePref(); renderSangat(); };
 $("sgFullBtn").onclick = openFull;
+$("sgStopF").onclick = () => { if (MIC.on) stopPhoneMic(true); else if (LOCAL.player) stopTry(); else $("listen").click(); };
+$("sgRestart").onclick = () => {          // the screen is cleared, what was heard is forgotten, and it listens afresh
+  AUTO.hist = []; AUTO.key = null; AUTO.until = 0; $("sgAuto").hidden = true; banner("");
+  if ($("hold").getAttribute("aria-pressed") === "true") send({ cmd: "hold", on: false }, true);
+  send({ cmd: "reset" });
+  if (!MIC.on && !LOCAL.player) $("listen").click();
+};
 /* ---------------- web: Kirtan, Paath, Akhand and Asa Ki Vaar found by itself ----------------
    Watches where the engine says the place is. Reading goes forward, line after line, and never comes back;
    kirtan comes back (the rahao, a tuk sung again). A bani, or a shabad of Asa Ki Vaar, is switched to at once
