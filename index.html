@@ -1325,7 +1325,8 @@ function sgSync() {
   const held = $("hold").getAttribute("aria-pressed") === "true";
   $("sgFaintText").textContent = !hearing ? "Not listening" : held ? "Paused" : S.found ? "Still listening" : "Listening";
   $("sgHold").setAttribute("aria-pressed", String(held)); $("sgHoldText").textContent = $("holdText").textContent;
-  for (const id of ["sgHold", "sgPrev", "sgNext", "sgFullBtn"]) $(id).disabled = !S.found;
+  for (const id of ["sgHold", "sgPrev", "sgNext", "sgFullBtn", "sgRoman"]) $(id).hidden = !S.found;   // nothing to act on until a shabad is found
+  $("sgStage").querySelector(".sgbreak").hidden = !S.found;
   $("sgRoman").setAttribute("aria-pressed", String(PREF.tr));
   for (const id of ["sgStopF", "sgRestart", "sgBreak2"]) $(id).hidden = !S.found;
   $("sgStopF").textContent = hearing ? "Stop following" : "Follow again"; $("sgStopF").setAttribute("aria-pressed", String(!hearing));
