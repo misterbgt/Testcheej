@@ -139,7 +139,7 @@ select { background: var(--panel); border: 1px solid var(--rule); border-radius:
 .side { border-left: 1px solid var(--rule); background: var(--panel); overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
 .side h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
 .suggest { border: 1px solid var(--kesri); border-radius: 12px; padding: 14px; }
-/* Asa Ki Vaar: where the Vaar has reached (for the sewadar only; the sangat screens show just the Gurbani) */
+/* Asa Ki Vaar: where the Vaar has reached (for the sevadar only; the sangat screens show just the Gurbani) */
 .akv { border: 1px solid var(--kesri); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
 .akv h2 { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .akv h2 .gur { font-size: 17px; color: var(--ink); font-weight: 400; }
@@ -600,7 +600,8 @@ body[data-gw="extra"] .line, body[data-gw="extra"]  .screen-msg p.gur { font-wei
             <div class="size" data-size="fs_msg"><span>ਵਾਹਿਗੁਰੂ and messages<small>100% is the biggest that fits</small></span><button type="button" data-d="-10" aria-label="Smaller">&minus;</button><output>100%</output><button type="button" data-d="10" aria-label="Bigger">+</button></div>
             <button type="button" class="btn small" id="sizeReset">Reset text sizes</button>
           </div>
-          <div class="spage phone-panel" data-spage="phones" hidden id="phonePanel">
+          <p class="muted" style="margin:0 0 6px"><a href="https://groleeds.com/gurbani/about.html?from=Desktop" target="_blank" rel="noopener" style="color:inherit;font-weight:600">About</a> &nbsp;·&nbsp; <a href="https://groleeds.com/gurbani/feedback.html?from=Desktop" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Feedback</a></p>
+        <div class="spage phone-panel" data-spage="phones" hidden id="phonePanel">
             <label><input type="checkbox" data-set="phone"> Let phones on this Wi-Fi control the console (local)</label>
             <div id="phoneOn" class="phone-on">
               <div class="qr" id="phoneQr" aria-hidden="true"></div>
@@ -643,7 +644,7 @@ body[data-gw="extra"] .line, body[data-gw="extra"]  .screen-msg p.gur { font-wei
           <div class="spage" data-spage="learn" hidden>
             <label><input type="checkbox" data-set="learn"> Learn from shabads picked by hand</label>
             <label><input type="checkbox" data-set="autolisten"> Start listening when the app opens</label>
-            <p class="note">When a sewadar picks a shabad and it stays up, the console remembers how the singing sounded, so it finds that shabad sooner next time. Kept only on this computer.</p>
+            <p class="note">When a sevadar picks a shabad and it stays up, the console remembers how the singing sounded, so it finds that shabad sooner next time. Kept only on this computer.</p>
             <button type="button" class="btn small" id="forgetLearnt">Forget what it has learnt</button>
           </div>
           <p class="note version" id="version"></p>
@@ -809,7 +810,7 @@ const DEMO = JSON.parse($("demo-data").textContent || "null");
 const LIVE = location.protocol.startsWith("http") && !DEMO;
 const DISPLAY_VIEW = location.pathname.startsWith("/display");
 const VERSION = "__VERSION__";           // build stamp: pages reload when the app changes
-const VERSION_NAME = "__VERSION_NAME__";              // the version the sewadars see: a letter, then Gurmukhi numerals
+const VERSION_NAME = "__VERSION_NAME__";              // the version the sevadars see: a letter, then Gurmukhi numerals
 const SET = { en: true, tr: false, prev: false, next: true, predict: true, phone: true, learn: true, notice: true, day: false, fill: false,
               fs_g: 100, fs_prev: 100, fs_next: 100, fs_en: 100, fs_tr: 100, fs_all: 100, fs_msg: 100,
               ov_pos: "top-bar", ov_width: 80, ov_bg: "#0F1A30", ov_gc: "#FFFFFF", ov_tc: "#F2D9A6", ov_op: 85,
