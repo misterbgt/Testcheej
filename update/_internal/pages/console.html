@@ -190,6 +190,22 @@ select { background: var(--panel); border: 1px solid var(--rule); border-radius:
 .hist .t { font: 600 13px var(--ui); color: var(--kesri); margin-right: 6px; }
 body.searching .side .ctx { display: none !important; }      /* searching: the results get the room */
 .back p { margin: 0; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ways .pickway { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ways .pickway + label { display: grid; justify-items: center; text-align: center; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 12px; padding: 8px; }
+.ways .pickway + label small { font-weight: 400; color: var(--muted); }
+.ways .pickway:checked + label { background: var(--btn); border-color: currentColor; }
+.ways .pickway:focus-visible + label { outline: 2px solid currentColor; }
+.ways .way { display: none; grid-column: 1 / -1; }
+#wayNet:checked ~ #onlineQr, #wayLan:checked ~ #lanWay { display: grid; }
+.way { gap: 6px; align-content: start; justify-items: center; text-align: center;
+  border: 1px solid var(--rule); border-radius: 12px; padding: 10px 8px; }
+.way .phone-on { justify-content: center; justify-items: center; flex-direction: column; align-items: center; }
+.way .phone-on[hidden] { display: none; }
+.phone-panel .way .addr { font-size: 12.5px; }
+#relPairText:empty { display: none; }
+#relPairText { font-size: 1.4em; font-weight: 700; letter-spacing: .08em; }
 .phone-on { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
 .phone-on > div { display: grid; gap: 6px; min-width: 0; }
 .phone-panel .qr { width: 132px; height: 132px; border-radius: 8px; overflow: hidden; background: #fff; padding: 4px; flex: none; }
@@ -559,8 +575,8 @@ body[data-gw="extra"] .line, body[data-gw="extra"]  .screen-msg p.gur { font-wei
           <div class="stabs" role="tablist" aria-label="Settings">
             <button type="button" role="tab" data-stab="display" aria-selected="true">Display</button>
             <button type="button" role="tab" data-stab="sizes" aria-selected="false">Text size</button>
-            <button type="button" role="tab" data-stab="phones" aria-selected="false" id="phoneSummary">Phones</button>
-            <button type="button" role="tab" data-stab="online" aria-selected="false">Online</button>
+            <button type="button" role="tab" data-stab="phones" aria-selected="false" id="phoneSummary">Connect</button>
+            <button type="button" role="tab" data-stab="online" aria-selected="false">Updates</button>
             <button type="button" role="tab" data-stab="learn" aria-selected="false">Learning</button>
           </div>
           <div class="spage" data-spage="display">
@@ -602,44 +618,48 @@ body[data-gw="extra"] .line, body[data-gw="extra"]  .screen-msg p.gur { font-wei
             <button type="button" class="btn small" id="sizeReset">Reset text sizes</button>
           </div>
           <p class="muted" style="margin:0 0 6px"><a href="https://groleeds.com/gurbani/about.html?from=Desktop" target="_blank" rel="noopener" style="color:inherit;font-weight:600">About</a> &nbsp;·&nbsp; <a href="https://groleeds.com/gurbani/feedback.html?from=Desktop" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Feedback</a></p>
-        <div class="spage phone-panel" data-spage="phones" hidden id="phonePanel">
-            <label><input type="checkbox" data-set="phone"> Let phones on this Wi-Fi control the console (local)</label>
-            <div id="phoneOn" class="phone-on">
-              <div class="qr" id="phoneQr" aria-hidden="true"></div>
-              <div>
-                <p class="note">Scan with the phone camera, or type this into the phone's browser:</p>
-                <p class="addr" id="phoneAddr"></p>
-                <button type="button" class="btn small" id="phoneRefresh" title="Look for the network again, if wifi was joined after the app started">Refresh address</button>
-                <p class="note" id="phoneOther"></p>
-              </div>
+          <div class="spage phone-panel" data-spage="phones" hidden id="phonePanel">
+            <div class="ways">
+              <input type="radio" name="way" id="wayNet" class="pickway"><label for="wayNet">Anywhere<small>Any Wi-Fi or mobile data</small></label>
+              <input type="radio" name="way" id="wayLan" class="pickway"><label for="wayLan">Same Wi-Fi<small>Works without internet</small></label>
+              <section class="way" id="onlineQr">
+                <div class="qr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM34 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM34 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM33 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM33 17h1v1h-1zM3 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM33 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM33 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM23 20h1v1h-1zM27 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM33 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM34 22h1v1h-1zM4 23h1v1h-1zM9 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM34 24h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM33 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM34 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM33 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM13 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM30 31h1v1h-1zM33 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM13 33h1v1h-1zM19 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM11 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM26 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM33 34h1v1h-1z" fill="#000"/></svg></div>
+                <p class="note">Scan, then type your PIN</p>
+                <p class="note" id="relText">Not set up.</p>
+                <button type="button" class="btn small" id="relPair">Set up this laptop</button>
+                <p id="relPairText" aria-live="polite"></p>
+              </section>
+              <section class="way" id="lanWay">
+                <div id="phoneOn" class="phone-on">
+                  <div class="qr" id="phoneQr" aria-hidden="true"></div>
+                  <p class="note">Scan with the phone camera</p>
+                  <p class="addr" id="phoneAddr"></p>
+                  <p class="note" id="phoneOther"></p>
+                  <button type="button" class="btn small" id="phoneRefresh" title="Look for the network again, if wifi was joined after the app started">Refresh address</button>
+                </div>
+                <label><input type="checkbox" data-set="phone"> Allow phones</label>
+              </section>
             </div>
             <div>
               <h3>Connected</h3>
               <ul id="phoneList"></ul>
+              <ul id="relPeople"></ul>
+              <button type="button" class="btn small" id="relKickAll" hidden>Sign everyone out</button>
             </div>
             <div id="blockedBox" hidden>
               <h3>Disconnected until the console restarts</h3>
               <ul id="blockedList"></ul>
             </div>
-            <p class="note">The phone must be on the same Wi-Fi as this computer. If it can't open the address, allow Gurbani Audio Searcher through Windows Firewall (Windows asks the first time).</p>
+            <details><summary class="muted">Not opening?</summary>
+              <p class="note">Anywhere: this computer needs internet. Or type <span class="addr">https://groleeds.com/gurbaniaudiosearch/remote</span></p>
+              <p class="note">Same Wi-Fi: the phone must be on the same network, and Gurbani Audio Searcher allowed through Windows Firewall.</p>
+            </details>
           </div>
           <div class="spage online-panel phone-panel" data-spage="online" hidden>
         <div class="upd" id="updBox">
           <h4>Updates</h4>
           <p id="updText" class="muted">Looking for updates…</p>
           <div class="row"><button type="button" class="btn small" id="updCheck">Check now</button><button type="button" class="btn small" id="updGo" hidden>Restart and install now</button><button type="button" class="btn small" id="updNow">Update and restart now</button></div>
-          <details><summary class="muted">Advanced: where updates come from</summary>
-          <label class="pick">Update web address or folder (leave blank to use the usual one)
-            <input type="text" id="updDir" maxlength="260" aria-label="Folder the updates are put in" placeholder="Usual update folder"></label></details>
-        </div>
-        <div class="upd" id="relBox">
-          <h4>Connect from anywhere</h4>
-          <p id="relText" class="muted">Not set up.</p>
-          <div class="row"><button type="button" class="btn small" id="relPair">Add this desktop (pair with a code)</button></div>
-          <p id="relPairText" aria-live="polite" style="font-size:1.4em;font-weight:700;letter-spacing:.08em"></p>
-          <h4>Signed in from anywhere</h4>
-          <ul id="relPeople" class="muted"></ul>
-          <div class="row"><button type="button" class="btn small" id="relKickAll" hidden>Sign everyone out</button></div>
         </div>
           </div>
           <div class="spage" data-spage="learn" hidden>
@@ -943,7 +963,6 @@ function applySettings() {
   document.querySelectorAll("[data-choice]").forEach(i => { if (SET[i.dataset.choice]) i.value = SET[i.dataset.choice]; });
   $("testNotice").hidden = !SET.notice;                       // sangat screen only (see the display-view styles)
   $("testNotice").textContent = SET.notice_text || NOTICE_DEFAULT;
-  if (document.activeElement !== $("updDir")) $("updDir").value = SET.update_dir || "";
   if (document.activeElement !== $("noticeText")) $("noticeText").value = SET.notice_text === NOTICE_DEFAULT ? "" : (SET.notice_text || "");
   document.body.classList.toggle("with-notice", !!SET.notice);
   document.body.classList.toggle("day", !!SET.day);            // sangat screen only (see the display-view styles)
@@ -1570,7 +1589,7 @@ function renderPhones(m) {
   $("ovLan").textContent = url ? url.replace(/\/phone$/, "/overlay") : "This computer isn't connected to a network.";
   $("phoneOther").textContent = (m.urls || []).length > 1 ? `If that doesn't open, try ${m.urls.slice(1).join(" or ")}` : "";
   const n = (m.phones || []).length;
-  $("phoneSummary").textContent = "Phones";
+  $("phoneSummary").textContent = "Connect";
   $("phoneBadge").hidden = !n; $("phoneBadge").textContent = String(n);
   $("settingsSummary").title = "Settings: display, text size, phones" + (!m.on ? " (phone control is off)" : n ? ` (${n} phone${n > 1 ? "s" : ""} connected)` : "");
   const row = (p, label, cmd) => {
@@ -1582,7 +1601,7 @@ function renderPhones(m) {
     li.append(t, b); return li;
   };
   $("phoneList").replaceChildren(...(n ? m.phones.map(p => row(p, "Disconnect", "phone_block"))
-    : [Object.assign(document.createElement("li"), { textContent: m.on ? "No phones yet." : "Phone control is off." })]));
+    : [Object.assign(document.createElement("li"), { textContent: m.on ? "No phones on this Wi-Fi." : "Same Wi-Fi control is off." })]));
   const blocked = m.blocked || [];
   $("blockedBox").hidden = !blocked.length;
   $("blockedList").replaceChildren(...blocked.map(p => row(p, "Allow again", "phone_unblock")));
@@ -1672,13 +1691,13 @@ function renderRelay(m) {
   $("relText").textContent = t;
   $("relPairText").textContent = pr.state === "waiting" && pr.code ? "Code: " + pr.code.slice(0, 3) + "-" + pr.code.slice(3) : "";
   $("relPair").disabled = pr.state === "waiting";
+  $("relPair").hidden = m.state === "ok" && pr.state !== "waiting";
   const ul = $("relPeople"), ppl = m.sessions || [];
   ul.replaceChildren(...ppl.map(x => {
     const li = document.createElement("li"); li.textContent = (x.online ? "● " : "○ ") + x.label + " · " + x.ip + " · seen " + Math.max(0, Math.round((Date.now() / 1000 - x.seen) / 60)) + " min ago ";
     const b = document.createElement("button"); b.type = "button"; b.className = "btn small"; b.textContent = "Sign out";
     b.onclick = () => { if (confirm("Sign out " + x.label + " from the remote page?")) { command({ cmd: "relay_kick", sid: x.sid }); setTimeout(() => command({ cmd: "relay_get" }), 3000); } };
     li.append(b); return li; }));
-  if (!ppl.length) { const li = document.createElement("li"); li.textContent = "Nobody."; ul.append(li); }
   $("relKickAll").hidden = !ppl.length;
 }
 $("relKickAll").onclick = () => { if (confirm("Sign everyone out of the remote page? They need the PIN again.")) { command({ cmd: "relay_kick", all: true }); setTimeout(() => command({ cmd: "relay_get" }), 3000); } };
@@ -1688,7 +1707,6 @@ setTimeout(() => { if (LIVE) command({ cmd: "relay_get" }); }, 3500);
 $("updNow").onclick = () => { if (confirm("Close the app, install the newest version and start it again?")) { $("updText").textContent = "Updating and restarting…"; command({ cmd: "update_now" }); } };
 $("updCheck").onclick = () => { $("updText").textContent = "Looking for updates…"; command({ cmd: "update_check" }); };
 $("updGo").onclick = () => { if (confirm("Close the app and install the update now? It will start again by itself.")) command({ cmd: "update_restart" }); };
-$("updDir").addEventListener("input", () => soon("ud", () => { if (LIVE) command({ cmd: "settings", update_dir: $("updDir").value.trim() }); }, 600));
 setTimeout(() => { if (LIVE) command({ cmd: "update_status" }); }, 3000);
 $("noticeText").addEventListener("input", () => soon("nt", () => {
   const v = $("noticeText").value.trim().slice(0, 200);
