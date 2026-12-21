@@ -524,7 +524,7 @@ window.FuneralUI = (() => {
     bar.hidden = !on;
     if (on) {
       bar.replaceChildren(
-        button(`Funeral · ${current.name}`, open, { className: "fnName", id: "fnName" }),
+        button(`Funeral · ${F.waiting ? "Listening for next…" : current.name}`, open, { className: "fnName", id: "fnName" }),
         button("‹", () => tell("back"), { id: "fnBarBack", title: "Previous step" }),
         button("Next ›", () => tell("next"), { className: "fnGo", id: "fnBarNext", disabled: F.step === "hukam" }));
     }
@@ -541,7 +541,7 @@ window.FuneralUI = (() => {
       b.setAttribute("aria-pressed", String(chosen));
       return b;
     };
-    const japji = F ? F.japji : "full", kirtan = F ? F.kirtan : true;
+    const japji = F ? F.japji : "full", kirtan = F ? F.kirtan : true, auto = F ? F.auto !== false : true;
     box.append(
       el("div", { className: "fnRow" }, el("span", { textContent: "Japji" }),
         choice("Full", "fnJapji-full", "full", japji === "full", "japji"),
@@ -550,6 +550,9 @@ window.FuneralUI = (() => {
       el("div", { className: "fnRow" }, el("span", { textContent: "Kirtan" }),
         choice("Include", "fnKirtan-yes", true, kirtan, "kirtan"),
         choice("Skip", "fnKirtan-no", false, !kirtan, "kirtan")),
+      el("div", { className: "fnRow" }, el("span", { textContent: "Auto" }),
+        choice("On", "fnAuto-yes", true, auto, "auto"),
+        choice("Off", "fnAuto-no", false, !auto, "auto")),
       el("div", { className: "fnRow fnNav" }, ...(on
         ? [button("‹ Back", () => tell("back"), { id: "fnBack" }),
            button("Next ›", () => tell("next"), { id: "fnNext", className: "fnGo", disabled: F.step === "hukam" }),
