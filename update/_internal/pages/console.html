@@ -468,6 +468,7 @@ body[data-gw="extra"] .line, body[data-gw="extra"]  .screen-msg p.gur { font-wei
         <button type="button" data-mode="akhand" aria-pressed="false" title="Akhand Paath or Sehaj Paath: once the place is found, carry on through Sri Guru Granth Sahib Ji in order, shabad after shabad and Ang after Ang">Akhand Paath</button>
       </div>
       <button type="button" class="optchip" id="akvChip" aria-pressed="false" hidden title="Asa Ki Vaar kirtan: follow each chhant, its saloks and its pauri in order (it also starts by itself once two parts are heard in order)"><span class="tick" aria-hidden="true"></span>Asa Ki Vaar</button>
+      <button type="button" class="optchip" id="funeralBtn" title="Funeral sequence (Antim Sanskar)">Funeral</button>
       <select id="bani" class="optchip" aria-label="Bani to follow" hidden>
         <option value="">Bani: found by itself</option>
       </select>
@@ -801,6 +802,104 @@ body[data-gw="extra"] .line, body[data-gw="extra"]  .screen-msg p.gur { font-wei
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+// The funeral sequence panel, shared by the desktop console, the phone controller and the remote page.
+// The laptop holds the place; this only shows it and sends {cmd: "funeral", ...}.
+window.FuneralUI = (() => {
+  let send = () => {}, F = null, panel = null, bar = null;
+  const CSS = `
+  #fnBar{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:40;display:flex;gap:6px;align-items:center;
+    max-width:calc(100vw - 16px);background:#172642;color:#F3F1EC;border:1px solid #E8A33D;border-radius:999px;padding:6px 8px;
+    font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  #fnBar button,#fnPanel button{font:inherit;cursor:pointer;border:1px solid #3A5078;border-radius:999px;background:#22355A;color:#F3F1EC;
+    min-height:40px;padding:6px 14px}
+  #fnBar .fnName{background:none;border:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #fnBar button.fnGo,#fnPanel button.fnGo{background:#E8A33D;border-color:#E8A33D;color:#14213D}
+  #fnBar[hidden],#fnPanel[hidden]{display:none}
+  #fnPanel{position:fixed;inset:0;z-index:60;background:rgba(5,10,20,.6);display:flex;align-items:center;justify-content:center;padding:8px}
+  #fnPanel .fnBox{width:min(440px,100%);max-height:100%;overflow:auto;background:#172642;color:#F3F1EC;border-radius:16px;padding:14px;
+    font:15px/1.35 system-ui,sans-serif;display:flex;flex-direction:column;gap:8px}
+  #fnPanel h2{margin:0;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+  #fnPanel .fnStep{display:flex;justify-content:space-between;gap:8px;width:100%;border-radius:12px;text-align:left}
+  #fnPanel .fnStep[aria-current="step"]{border-color:#E8A33D;box-shadow:inset 5px 0 0 #E8A33D;font-weight:700}
+  #fnPanel .fnStep:disabled{cursor:default}
+  #fnPanel .fnStep.fnSkip{opacity:.4;text-decoration:line-through}
+  #fnPanel .fnRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  #fnPanel .fnRow span{min-width:52px;color:#9FB0CC}
+  #fnPanel .fnRow button[aria-pressed="true"]{background:#F3F1EC;color:#14213D}
+  #fnPanel .fnNav button{flex:1}`;
+
+  const el = (tag, props = {}, ...kids) => {
+    const e = Object.assign(document.createElement(tag), props);
+    e.append(...kids);
+    return e;
+  };
+  const tell = (action, more) => send(Object.assign({ cmd: "funeral", action }, more || {}));
+  const button = (text, onclick, props = {}) => el("button", Object.assign({ type: "button", textContent: text, onclick }, props));
+
+  function draw() {
+    if (!panel) return;
+    const on = !!(F && F.on);
+    const current = on ? F.steps.find((s) => s.id === F.step) : null;
+    bar.hidden = !on;
+    if (on) {
+      bar.replaceChildren(
+        button(`Funeral · ${current.name}`, open, { className: "fnName", id: "fnName" }),
+        button("‹", () => tell("back"), { id: "fnBarBack", title: "Previous step" }),
+        button("Next ›", () => tell("next"), { className: "fnGo", id: "fnBarNext", disabled: F.step === "hukam" }));
+    }
+    const box = el("div", { className: "fnBox" });
+    box.append(el("h2", {}, "Funeral (Antim Sanskar)", button("Close", () => { panel.hidden = true; }, { id: "fnClose" })));
+    (F ? F.steps : []).forEach((s, i) => {
+      const b = button("", () => tell("goto", { step: s.id }), { className: s.skipped ? "fnStep fnSkip" : "fnStep", id: "fnStep-" + s.id, disabled: !on || s.skipped });
+      b.append(el("span", { textContent: `${i + 1}. ${s.name}` }), el("span", { textContent: s.gurmukhi }));
+      if (on && s.id === F.step) b.setAttribute("aria-current", "step");
+      box.append(b);
+    });
+    const choice = (label, id, value, chosen, key) => {
+      const b = button(label, () => tell("options", { [key]: value }), { id });
+      b.setAttribute("aria-pressed", String(chosen));
+      return b;
+    };
+    const japji = F ? F.japji : "full", kirtan = F ? F.kirtan : true;
+    box.append(
+      el("div", { className: "fnRow" }, el("span", { textContent: "Japji" }),
+        choice("Full", "fnJapji-full", "full", japji === "full", "japji"),
+        choice("First 5 pauris", "fnJapji-five", "five", japji === "five", "japji"),
+        choice("Skip", "fnJapji-skip", "skip", japji === "skip", "japji")),
+      el("div", { className: "fnRow" }, el("span", { textContent: "Kirtan" }),
+        choice("Include", "fnKirtan-yes", true, kirtan, "kirtan"),
+        choice("Skip", "fnKirtan-no", false, !kirtan, "kirtan")),
+      el("div", { className: "fnRow fnNav" }, ...(on
+        ? [button("‹ Back", () => tell("back"), { id: "fnBack" }),
+           button("Next ›", () => tell("next"), { id: "fnNext", className: "fnGo", disabled: F.step === "hukam" }),
+           button("End", () => { tell("end"); panel.hidden = true; }, { id: "fnEnd" })]
+        : [button("Start the sequence", () => { tell("start"); panel.hidden = true; }, { id: "fnStart", className: "fnGo" })])));
+    panel.replaceChildren(box);
+  }
+
+  function open() {
+    tell("status");
+    draw();
+    panel.hidden = false;
+  }
+
+  function init(sender) {
+    if (panel) return;
+    send = sender;
+    document.head.append(el("style", { textContent: CSS }));
+    bar = el("div", { id: "fnBar", hidden: true });
+    panel = el("div", { id: "fnPanel", hidden: true });
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "Funeral sequence");
+    panel.addEventListener("click", (e) => { if (e.target === panel) panel.hidden = true; });
+    panel.addEventListener("keydown", (e) => e.stopPropagation());
+    document.body.append(bar, panel);
+  }
+
+  return { init, open, render(m) { F = m; const b = document.getElementById("menuFuneral"); if (b) b.hidden = false; draw(); } };
+})();
+</script>
 <script id="demo-data" type="application/json">null</script>
 <script>
 (() => {
@@ -1228,7 +1327,13 @@ window.addEventListener("keydown", (e) => {
   if (!dialog.contains(e.target)) e.preventDefault();
 }, true);
 
+if (!DISPLAY_VIEW) {
+  FuneralUI.init((c) => command(c));
+  document.getElementById("funeralBtn").onclick = () => FuneralUI.open();
+} else document.getElementById("funeralBtn").hidden = true;
+
 function receive(m) {
+  if (m.type === "funeral") { if (!DISPLAY_VIEW) FuneralUI.render(m); return; }
   if (m.type === "loading") {
     checkVersion(m.version);
     S.loading = m.message;
