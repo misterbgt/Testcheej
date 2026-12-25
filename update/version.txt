@@ -1,8 +1,8 @@
-3.5
-Gurbani Audio Searcher.exe|11340318
-_internal/pages/console.html|1843874
+3.9
+Gurbani Audio Searcher.exe|11340986
+_internal/pages/console.html|1845802
 _internal/pages/overlay.html|371566
-_internal/pages/phone.html|1783728
+_internal/pages/phone.html|1785656
 _internal/logo.png|94698
 _internal/logo64.png|94698
 _internal/pages/logo.png|94698
