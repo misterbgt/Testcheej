@@ -1752,12 +1752,19 @@ body.display-view:not(.day) .line.next { color: #FFB000; }
 #gl .angleft > .lines { flex: 1 1 0; min-height: 0; }
 #gl main.angm .angleft .lines .line { min-height: 46px; padding: 4px 18px; font-size: 24px; }
 #gl .angleft .angbar .btn { flex-basis: 150px; }
-#gl .onair { flex: 2 1 0; min-width: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; justify-content: center; gap: 14px; text-align: center;
+#gl .onair { flex: 2 1 0; min-width: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; justify-content: safe center; gap: 14px; text-align: center;
   background: #0c1a33; color: #fff; border: 3px solid #FFB000; border-radius: 16px; padding: 14px 18px; }
 #gl .onair small { color: #9fb0cc; font-weight: 700; }
 #gl .onair .g { font-size: clamp(26px, 3vw, 56px); font-weight: 700; line-height: 1.45; }
 #gl .onair .e { font-size: clamp(15px, 1.4vw, 24px); }
 #gl .onair .n { font-size: clamp(18px, 1.8vw, 32px); color: #FFB000; line-height: 1.4; }
+/* 2026-12-28: the projector's own page, small, in place of a copy of its words */
+#gl .onair.real { flex: 3 1 0; overflow: hidden; justify-content: flex-start; gap: 6px; padding: 8px; }
+#gl .onair.real small { flex: none; }
+#gl .airslot { flex: 1 1 0; min-height: 0; }
+#gl .air { position: absolute; overflow: hidden; border: 1px solid #35508a; pointer-events: none; }
+#gl .air iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; }
+#gl.narrow .onair.real { flex: none; height: 34vh; }
 #gl.narrow main.angm > .angsplit { flex-direction: column-reverse; }
 #gl.narrow .onair { flex: none; max-height: 34vh; }
 
@@ -1919,8 +1926,27 @@ function projector(cls) {
              ...(on ? both("ਪ੍ਰੋਜੈਕਟਰ: ਚਾਲੂ", "Projector: On. Tap to turn off") : both("ਪ੍ਰੋਜੈਕਟਰ: ਬੰਦ", "Projector: Off. Tap to turn on")));
 }
 
-// beside the lines: what the sangat's screen is showing
+// Beside the lines: the sangat's screen itself, the same page the projector shows, made small. It asks
+// as a preview, so it is not counted as a projector. The frame stays put while the rest is redrawn
+// (taking it out of the page would load it again at every line); it is laid over its empty place.
+const AIR_W = 1920, AIR_H = 1080;
+let air = null;
+function placeAir() {
+  const slot = root && !root.hidden ? root.querySelector(".airslot") : null;
+  if (!slot) { if (air && !(root && root.hidden)) { air.remove(); air = null; } return; }
+  if (!air) {
+    const f = el("iframe");
+    f.src = "/display?preview=1"; f.title = "What the projector shows"; f.tabIndex = -1;
+    air = el("div", "air", f); air.inert = true;
+    root.append(air);
+  }
+  const r = slot.getBoundingClientRect(), o = root.getBoundingClientRect(), k = Math.min(r.width / AIR_W, r.height / AIR_H);
+  const w = AIR_W * k, h = AIR_H * k;
+  const css = `left:${r.left - o.left + root.scrollLeft + (r.width - w) / 2}px;top:${r.top - o.top + root.scrollTop + (r.height - h) / 2}px;width:${w}px;height:${h}px`;
+  if (air.dataset.at !== css) { air.dataset.at = css; air.style.cssText = css; air.firstChild.style.transform = `scale(${k})`; }
+}
 function onAir(tr, p, line) {
+  if (!PHONE) return el("div", "onair real", el("small", "", ...both("ਸਕਰੀਨ ’ਤੇ", "On the display now")), el("div", "airslot"));
   const on = (k) => { const i = document.querySelector(`[data-set="${k}"]`); return i && i.checked; };
   const msg = document.querySelector("#msgOn"), text = msg && !msg.hidden ? document.querySelector("#msgOnText").textContent : "";
   const next = tr && p !== null && on("next") ? tr.lines[p + 1] : null;
@@ -2589,7 +2615,9 @@ function draw() {
   lastSig = sig;
   const old = root.querySelector(".lines"), top = old ? old.scrollTop : 0;
   giveBack();
-  root.replaceChildren(...VIEWS[S.view](), ...[updateStrip(), footer()].filter(Boolean));
+  const fresh = [...VIEWS[S.view](), ...[updateStrip(), footer()].filter(Boolean)];
+  [...root.childNodes].forEach((c) => { if (c !== air) c.remove(); });
+  root.append(...fresh);
   root.dataset.view = S.view; root.dataset.text = SIMPLE.size;
   root.classList.toggle("narrow", narrow());
   const pill = narrow() && root.querySelector("header .pill");
@@ -2601,6 +2629,7 @@ function draw() {
     if (on && (key !== lastOn || !old)) box.scrollTop = on.offsetTop - box.offsetTop - box.clientHeight / 3;
     lastOn = key;
   }
+  placeAir();
 }
 
 function receive(m) {
@@ -2658,6 +2687,8 @@ S.view = !started ? "modes" : started === "simple" ? "s_home" : started === "aut
 connect();
 draw();
 addEventListener("resize", draw);
+addEventListener("resize", placeAir);
+setInterval(placeAir, 300);
 setInterval(() => syncs.forEach((f) => f()), 300);
 setInterval(() => { if (!PHONE) send({ cmd: "update_status" }); }, 60000);      // one fetched while running is noticed
 setInterval(draw, 1000);              // the microphone button changes without a message
