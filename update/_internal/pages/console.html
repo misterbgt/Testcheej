@@ -633,7 +633,7 @@ body:not([data-gw="bold"]):not([data-gw="extra"]) .letters-preview { font-weight
             <div class="size" data-size="fs_msg"><span>ਵਾਹਿਗੁਰੂ and messages<small>100% is the biggest that fits</small></span><button type="button" data-d="-10" aria-label="Smaller">&minus;</button><output>100%</output><button type="button" data-d="10" aria-label="Bigger">+</button></div>
             <button type="button" class="btn small" id="sizeReset">Reset text sizes</button>
           </div>
-          <p class="muted" style="margin:0 0 6px"><a href="https://groleeds.com/gurbani/about.html?from=Desktop" target="_blank" rel="noopener" style="color:inherit;font-weight:600">About</a> &nbsp;·&nbsp; <a href="https://groleeds.com/gurbani/feedback.html?from=Desktop" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Feedback</a></p>
+          <p class="muted" style="margin:0 0 6px"><a href="https://vaheguroo.com/gurbani/about.html?from=Desktop" target="_blank" rel="noopener" style="color:inherit;font-weight:600">About</a> &nbsp;·&nbsp; <a href="https://vaheguroo.com/gurbani/feedback.html?from=Desktop" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Feedback</a></p>
           <div class="spage phone-panel" data-spage="phones" hidden id="phonePanel">
             <div class="ways">
               <input type="radio" name="way" id="wayNet" class="pickway"><label for="wayNet">Anywhere<small>Any Wi-Fi or mobile data</small></label>
@@ -3284,7 +3284,7 @@ function updateStrip() {
 const MENUS = ["home", "advanced", "adv", "modes", "auto", "s_settings", "s_earlier"];
 function footer() {
   if (!MENUS.includes(S.view) || (S.view === "adv" && S.tab === "search")) return null;
-  const page = (name, label) => btn("flink", () => open(`https://groleeds.com/gurbani/${name}.html?from=Desktop`, "_blank", "noopener"), label);
+  const page = (name, label) => btn("flink", () => open(`https://vaheguroo.com/gurbani/${name}.html?from=Desktop`, "_blank", "noopener"), label);
   return el("footer", "", page("about", "About"), page("feedback", "Send feedback"), S.ver ? el("span", "", "Version " + S.ver + " beta") : null);
 }
 function draw() {
