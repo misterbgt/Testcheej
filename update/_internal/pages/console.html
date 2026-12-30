@@ -2357,27 +2357,12 @@ body.display-view:not(.day) .line.next { color: #FFB000; }
 #gl .screen .found { color: #FFB000; font-weight: 700; font-size: 19px; }
 #gl main.narrowcol .screen { flex: 1 0 260px; }
 #gl main.narrowcol > .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 64px; }
-#gl .simple .tap { margin: auto; background: none; border: 0; cursor: pointer; font: inherit; color: #14284b; font-size: 32px; font-weight: 700; text-align: center; }
-#gl .simple .tap img { display: block; width: 260px; height: 260px; max-width: 70vw; max-height: 36vh; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 0 0 6px #FFB000; margin: 0 auto 26px; }
-#gl .simple .rings { margin: auto auto 0; padding: 26px; border: 3px solid #ffd980; border-radius: 50%; box-shadow: 0 0 0 30px rgba(255,176,0,.12); }
-#gl .simple .rings img { display: block; width: 190px; height: 190px; }
-#gl .simple .rings ~ .btn { margin-top: auto; }
-#gl .shero { background: #0c1a33; color: #fff; border-radius: 16px; padding: 18px; text-align: center; }
-#gl .shero .sr { font-size: 25px; font-weight: 700; }
-#gl .shero .se { color: #d5dbe8; font-size: 18px; margin-top: 10px; }
-#gl .shero .sg { font-size: 28px; font-weight: 600; }
 #gl main.simple .slines { flex: 1 1 0; min-height: 120px; overflow-y: auto; }
 #gl .sline { display: block; width: 100%; box-sizing: border-box; text-align: left; font: inherit; color: #14284b; background: none; border: 0; border-left: 5px solid transparent; padding: 8px 12px; cursor: pointer; flex: none; }
 #gl .sline.on { background: #fff1cc; border-left-color: #FFB000; }
 #gl .sline.card { background: #fff; border: 2px solid #d3d8e4; border-radius: 12px; }
-#gl .sline .sr { font-weight: 700; font-size: 18px; }
 #gl .sline .sg { font-size: 20px; font-weight: 600; }
 #gl .sline .se { color: #4b5670; font-size: 15px; }
-#gl[data-text="small"] .sline .sr { font-size: 16px; }
-#gl[data-text="small"] .shero .sr { font-size: 21px; }
-#gl[data-text="large"] .sline .sr { font-size: 23px; }
-#gl[data-text="large"] .sline .se { font-size: 19px; }
-#gl[data-text="large"] .shero .sr { font-size: 32px; }
 #gl .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 #gl .pgrid .tile { display: block; text-align: left; min-height: 80px; padding: 12px; }
 #gl .pgrid small { display: block; color: #855600; }
@@ -2403,32 +2388,9 @@ body.display-view:not(.day) .line.next { color: #FFB000; }
 /* ---------- Simple mode, a shabad is found: the whole screen is the words ---------- */
 #gl .lfull { position: absolute; inset: 0; display: flex; flex-direction: column; background: #0c1a33; color: #fff; z-index: 5; }
 #gl .lfull button { font: inherit; border: 0; cursor: pointer; }
-#gl .lfull .ltop { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; }
-#gl .lfull .ghost { background: transparent; color: #fff; border: 1px solid #8c9bb8; border-radius: 10px; min-height: 46px; min-width: 46px; padding: 0 16px; font-weight: 700; }
-#gl .lfull .lpill { background: #14713c; color: #fff; border-radius: 99px; min-height: 40px; padding: 0 18px; font-weight: 700; }
-#gl .lfull .lpill.off { background: #ffebb8; color: #4a3200; }
 #gl .lfull .lwords { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; gap: 20px; text-align: center; background: transparent; color: #fff; padding: 20px 5%; user-select: none; }
 #gl .lfull .lwords .g { font-size: clamp(34px, 6vmin, 76px); font-weight: 700; line-height: 1.45; flex: none; }
-#gl .lfull .lwords .t { font-size: clamp(20px, 3vmin, 34px); color: #ffb000; line-height: 1.4; flex: none; }
 #gl .lfull .lwords .e { font-size: clamp(19px, 2.8vmin, 32px); color: #d5dbe8; line-height: 1.45; flex: none; }
-#gl[data-text="small"] .lfull .lwords { zoom: .85; }
-#gl[data-text="large"] .lfull .lwords { zoom: 1.2; }
-#gl .lfull .lctl, #gl .lfull .lfootf { flex: none; width: 100%; max-width: 640px; margin: 0 auto; box-sizing: border-box; padding: 0 16px; display: grid; gap: 10px; }
-#gl .lfull .lsteps { display: flex; gap: 10px; justify-content: center; }
-#gl .lfull .lsteps button { min-height: 48px; min-width: 76px; border-radius: 12px; background: #172b52; color: #fff; font-weight: 700; font-size: 22px; }
-#gl .lfull .lsteps button.wide { min-width: 140px; font-size: 16px; }
-#gl .lfull .lbar2 { display: flex; gap: 10px; }
-#gl .lfull .lbar2 button { flex: 1; min-height: 64px; border-radius: 16px; background: #fff; color: #14284b; font-weight: 700; font-size: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-#gl .lfull .lbar2 button.gold { background: #ffb000; color: #0c1a33; }
-#gl .lfull .lfootf { padding-top: 10px; gap: 0; }
-#gl .lfull .lwhole { min-height: 54px; border-radius: 14px; border: 2px solid #ffb000; background: #172b52; color: #fff; font-weight: 700; font-size: 18px; }
-#gl .lfull .llinks { display: flex; justify-content: center; gap: 28px; }
-#gl .lfull .llinks a { display: inline-flex; align-items: center; min-height: 44px; color: #bfd0ea; font-size: 15px; text-decoration: underline; }
-#gl .lmask { position: fixed; inset: 0; z-index: 20; background: rgba(5, 10, 22, .72); display: flex; align-items: flex-end; justify-content: center; }
-#gl .lmenu { width: 100%; max-width: 640px; box-sizing: border-box; background: #fff; color: #14284b; border-top: 5px solid #ffb000; border-radius: 22px 22px 0 0; padding: 14px 16px 18px; display: grid; gap: 8px; }
-#gl .lmenu h3 { margin: 0; font-size: 19px; }
-#gl .lmenu button { font: inherit; cursor: pointer; min-height: 56px; border-radius: 14px; background: #fff; color: #14284b; border: 2px solid #d3d8e4; font-size: 18px; font-weight: 700; text-align: left; padding: 0 16px; }
-#gl .lmenu button.cancel { background: #14284b; border-color: #14284b; color: #fff; text-align: center; }
 
 /* 2026-12-25: switches that show both words, grouped settings, paired buttons */
 #gl .sw { display: inline-flex; flex: none; padding: 3px; gap: 2px; border: 2px solid #d3d8e4; border-radius: 99px; background: #eef1f7; font: inherit; cursor: pointer; }
@@ -2444,7 +2406,6 @@ body.display-view:not(.day) .line.next { color: #FFB000; }
 #gl .pair .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 64px; }
 #gl main.narrowcol > .btn.again { min-height: 48px; }
 #gl button.banner { font: inherit; width: 100%; border: 0; cursor: pointer; }
-#gl .lfull .icons { display: flex; gap: 8px; }
 
 /* 2026-12-25: dark menus, whenever Day mode is off (the web app's dark colours) */
 #gl.dk { color-scheme: dark; background: #0c1a33; color: #fff; --bg: #0f1a30; --panel: #172642; --ink: #f3f1ec; --muted: #9fb0cc; --rule: #2a3c5e; --btn: #22365a; --btn-ink: #f3f1ec; --kesri: #ffb000; }
@@ -2453,13 +2414,12 @@ body.display-view:not(.day) .line.next { color: #FFB000; }
 #gl.dk .sline, #gl.dk .sline.card, #gl.dk .lmenu, #gl.dk .lmenu button, #gl.dk .old.ovold, #gl.dk .old.phones-old, #gl.dk .old input[type="text"], #gl.dk .old input[type="search"], #gl.dk input.old, #gl.dk select
   { background: #172b52; color: #fff; border-color: #35508a; }
 #gl.dk .arow.plain, #gl.dk .sline:not(.card) { background: none; }
-#gl.dk .lmenu { border-top-color: #ffb000; }
 #gl.dk .info, #gl.dk .done, #gl.dk .btn.soft, #gl.dk .empty, #gl.dk .level { background: #132343; border-color: #2a3c5e; color: #fff; }
 #gl.dk.narrow .btns { background: #0c1a33; }
-#gl.dk .big, #gl.dk .btn.navy, #gl.dk .act.navy, #gl.dk .lmenu button.cancel { background: #22427a; color: #fff; border: 1px solid #8c9bb8; }
-#gl.dk .screen, #gl.dk .prev-screen, #gl.dk .shero, #gl.dk.narrow .hero { border: 1px solid #35508a; }
+#gl.dk .big, #gl.dk .btn.navy, #gl.dk .act.navy { background: #22427a; color: #fff; border: 1px solid #8c9bb8; }
+#gl.dk .screen, #gl.dk .prev-screen, #gl.dk.narrow .hero { border: 1px solid #35508a; }
 #gl.dk .head .en, #gl.dk .sub .en, #gl.dk .head .en.only, #gl.dk .sub .en.only, #gl.dk .tile .en, #gl.dk .tile:not(.adv) .en.only, #gl.dk .tile.adv .en, #gl.dk .tile.lang .en,
-#gl.dk .empty .en, #gl.dk .simple .tap { color: #fff; }
+#gl.dk .empty .en { color: #fff; }
 #gl.dk .tile .note, #gl.dk .choice .en, #gl.dk .foot, #gl.dk .lab small, #gl.dk .sline .se, #gl.dk.narrow .count, #gl.dk .lgroup { color: #bfd0ea; }
 #gl.dk .tile.adv [lang="pa"], #gl.dk .pgrid small, #gl.dk .act.gold, #gl.dk .info .en, #gl.dk .state { color: #ffb000; }
 #gl.dk .on, #gl.dk button.sline.on { background: #3d3210 !important; color: #fff !important; border-color: #ffb000 !important; }
@@ -2517,7 +2477,7 @@ body.display-view:not(.day) .line.next { color: #FFB000; }
 #gl button { transition: box-shadow .12s, filter .12s, transform .08s; }
 @media (hover: hover) {
   #gl button:not(:disabled):hover { cursor: pointer; box-shadow: inset 0 0 0 3px #FFB000; filter: brightness(1.14); }
-  #gl .hbtn.proj:hover, #gl main.gauto > .btn.proj:hover, #gl .lfull .lbar2 button.gold:hover { box-shadow: inset 0 0 0 3px #fff; }
+  #gl .hbtn.proj:hover, #gl main.gauto > .btn.proj:hover { box-shadow: inset 0 0 0 3px #fff; }
 }
 #gl button:not(:disabled):active { transform: translateY(2px); filter: brightness(.88); }
 #gl button:focus-visible { outline: 3px solid #FFB000; outline-offset: 2px; }
@@ -2628,7 +2588,6 @@ const onBani = (id) => { const t = track(); return already("paath", false) && !!
 function runningView() {
   const mode = localStorage.getItem("gl-mode"), st = S.state || {};
   if (mode === "auto") return "auto";
-  if (mode === "simple") return micOff() ? "s_home" : "s_live";
   if (S.funeral && S.funeral.on) return "funeral";
   if (st.akv) return "akv";
   if (st.mode === "paath") return st.sehaj ? S.paatt || "akhand" : "bani";
@@ -2982,7 +2941,7 @@ function advancedMenu() {
 
 /* ---------- drawing ---------- */
 const VIEWS = { home, other, kirtan, akv, bani, funeral, advanced: advancedMenu, akhand: () => paatt(false), sehaj: () => paatt(true) };
-/* ---------- the remaining screens: Please select a mode, Simple Auto Mode, Gurdwara Auto and the
+/* ---------- the remaining screens: Please select a mode, Gurdwara Simple and the
    screens inside Advanced. screens.py puts this inside live.js, so it shares everything there. ---------- */
 
 /* The old page's own controls do the work: they are pressed, or lent to a new screen and put back. */
@@ -3207,8 +3166,7 @@ function icon(name) {
 }
 function setMode(m) {
   localStorage.setItem("gl-mode", m);
-  if (m === "simple") go("s_home");
-  else if (m === "auto") { listen(); go("auto"); }                 // whatever is on stays on
+  if (m === "auto") { listen(); go("auto"); }                 // whatever is on stays on
   else go(S.state && S.state.akv ? "akv" : S.state && S.state.mode === "paath" && S.state.sehaj ? "akhand" : "home");
 }
 function modes() {
@@ -3217,22 +3175,21 @@ function modes() {
     el("div", "mt", el("b", "", name), p ? el("div", "mp", pa(p)) : null, el("div", "mn", note)), el("span", "go", now === id ? "✓" : "›"));
   return [topBar(null, now ? [iconHead("back", "Back", () => setMode(now))] : [], true), el("main", "narrowcol",
     el("h1", "centre", "PLEASE SELECT A MODE"),
-    card("simple", "head", "Simple Auto Mode", "", "No Panjabi required"),
-    card("auto", "gurdwara", "Gurdwara Auto", "ਗੁਰਦੁਆਰਾ ਦੀਵਾਨ ਵਾਸਤੇ", "Minimal input required"),
-    card("advanced", "sliders", "Gurdwara Full", "ਗੁਰਦੁਆਰਾ ਦੀਵਾਨ: ਹੋਰ ਸਹੂਲਤਾਂ", "Additional Settings"),
+    card("auto", "gurdwara", "Gurdwara Simple", "ਗੁਰਦੁਆਰਾ ਦੀਵਾਨ ਵਾਸਤੇ", "Minimal input required"),
+    card("advanced", "sliders", "Gurdwara Advanced", "ਗੁਰਦੁਆਰਾ ਦੀਵਾਨ: ਹੋਰ ਸਹੂਲਤਾਂ", "Additional Settings"),
     el("p", "foot", "You can change this at any time in the Settings menu."))];
 }
 
-/* ---------- Gurdwara Auto ---------- */
+/* ---------- Gurdwara Simple (stored as "auto") ---------- */
 const gauto = () => localStorage.getItem("gl-mode") === "auto";
-const homeView = () => (gauto() ? "auto" : "s_home");
+const homeView = () => (gauto() ? "auto" : "home");
 function openFrom(view) { if (view === "s_settings") S.from = S.view; go(view); }
 // History and Search sit on every top bar; each remembers the screen it was opened from
 function openHistory() { if (S.view !== "s_earlier") S.hfrom = S.view; go("s_earlier"); }
 function openSearch() { if (S.view !== "adv") { S.sfrom = S.view; S.strack = S.state && S.state.track_id; } openPane("search"); }
 function leaveSearch() {                                        // back where they were, or to the shabad just chosen
   const picked = S.state && S.state.track_id !== S.strack, from = S.sfrom || homeView();
-  go(picked && from === "s_home" ? "s_live" : picked && (from === "home" || from === "other") ? "kirtan" : from);
+  go(picked && (from === "home" || from === "other") ? "kirtan" : from);
 }
 const headIcons = () => [homeButton(), PHONE ? null : iconHead("search", "Search", openSearch),
                          iconHead("history", "History", openHistory),
@@ -3245,7 +3202,7 @@ function auto() {
   const st = S.state || {}, ok = st.status === "following" && !micOff();
   const faint = weak();
   const tile = (p2, e, f, cls) => btn("btn tile2" + (cls ? " " + cls : ""), f, ...both(p2, e));
-  return [topBar(both("ਗੁਰਦੁਆਰਾ", "Gurdwara Auto"), [flipButton(), ...headIcons()]),
+  return [topBar(both("ਗੁਰਦੁਆਰਾ", "Gurdwara Simple"), [flipButton(), ...headIcons()]),
     el("main", "narrowcol gauto",
       btn("banner " + (ok ? "good" : "wait"), () => { if (micOff()) listen(); }, el("div", "", ...(ok ? both("ਆਟੋ ਮੋਡ ਚਾਲੂ ਹੈ", "Auto mode active and following")
         : micOff() ? both("ਆਵਾਜ਼ ਨਹੀਂ ਆ ਰਹੀ", "Not listening. Tap to start") : faint ? both(...WEAK) : both("ਸੁਣ ਰਿਹਾ ਹੈ", "Listening")))),
@@ -3263,92 +3220,18 @@ function aFull() {                            // the line alone, as large as it 
   return [el("div", "lfull", words)];
 }
 
-/* ---------- Simple Auto Mode: English only ---------- */
-const SIMPLE = Object.assign({ size: "normal", meaning: true, roman: true, gurmukhi: false }, JSON.parse(localStorage.getItem("gl-simple") || "{}"));
-const keepSimple = () => { localStorage.setItem("gl-simple", JSON.stringify(SIMPLE)); draw(); };
+/* ---------- the plain screens Gurdwara Simple uses ---------- */
 function stopListening() {
   if (PHONE) send({ cmd: "listen_stop" });
   else { const b = $("micBtn"); if (b && !micOff()) b.click(); }
 }
-function words(l) {                          // one line, in the ways the reader asked for
-  const g = SIMPLE.gurmukhi || !SIMPLE.roman || !l.tr ? el("div", "sg", pa(l.g)) : null;
-  return [g, SIMPLE.roman && l.tr ? el("div", "sr", l.tr) : null, SIMPLE.meaning && l.en ? el("div", "se", l.en) : null];
-}
+const words = (l) => [el("div", "sg", pa(l.g)), l.en ? el("div", "se", l.en) : null];   // one line and its meaning
 function simpleTop(title, right) { return topBar(title ? [el("div", "en only", title)] : null, right, !title); }
 const backTo = (v) => [iconHead("back", "Back", () => go(v))];
-function sHome() {
-  const logo = () => { const i = el("img"); i.src = A.icon; i.alt = ""; return i; };
-  return [simpleTop("", headIcons()), el("main", "narrowcol simple",
-    btn("tap", () => { if (!S.state || (S.state.mode !== "paath" && S.state.mode !== "kirtan")) mode("kirtan", null, false); listen(); go("s_live"); }, logo(), el("div", "", "Tap to listen")))];
-}
 function lineCards(tr, p) {
   const box = el("div", "lines slines");
   tr.lines.forEach((l, i) => box.append(btn(i === p ? "sline on" : "sline", () => send({ cmd: "goto", pos: i }), ...words(l))));
   return box;
-}
-function showButtons() { S.ctl = Date.now() + 8000; clearTimeout(S.ctlT); S.ctlT = setTimeout(draw, 8100); }
-function copyText(t) { if (navigator.clipboard) navigator.clipboard.writeText(t); S.copyAt = null; draw(); }
-function copyMenu(tr, i) {
-  const l = tr.lines[i], mask = el("div", "lmask");
-  const item = (label, text, cls) => btn(cls || "", () => (text === null ? (S.copyAt = null, draw()) : copyText(text)), label);
-  mask.append(el("div", "lmenu", el("h3", "", "Copy"), item("Gurbani Tuk", l.g), item("Gurbani and English", [l.g, l.en].filter(Boolean).join("\n")),
-    item("Whole Shabad", tr.lines.map((x) => x.g).join("\n")), item("Cancel", null, "cancel")));
-  mask.onclick = (e) => { if (e.target === mask) { S.copyAt = null; draw(); } };
-  return mask;
-}
-function holdable(node, onTap, onHold) {
-  let t = 0, was = false;
-  const stop = () => clearTimeout(t);
-  node.addEventListener("pointerdown", () => { was = false; stop(); t = setTimeout(() => { was = true; onHold(); }, 550); });
-  ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => node.addEventListener(ev, stop));
-  node.addEventListener("contextmenu", (e) => e.preventDefault());
-  node.onclick = () => { if (was) { was = false; return; } onTap(); };
-  return node;
-}
-function sLive() {
-  const tr = track(), p = pos(), l = tr && p !== null && p !== undefined ? tr.lines[p] : null;
-  if (!l) {
-    S.full = false; S.copyAt = null;
-    const i = el("img"); i.src = A.icon; i.alt = "";
-    return [simpleTop("", headIcons()), el("main", "narrowcol simple", el("div", "rings", i), el("h1", "centre", "Listening"),
-      el("p", "centre", "The words appear as soon as it is sure. Hold the microphone towards the sound."),
-      btn("btn navy", restartListening, el("div", "en only", "Restart listening")),
-      btn("btn", () => { stopListening(); go("s_home"); }, el("div", "en only", "Stop")))];
-  }
-  const menu = S.copyAt === null || S.copyAt === undefined ? [] : [copyMenu(tr, S.copyAt)];
-  const hold = (i) => () => { S.copyAt = i; draw(); };
-  if (S.full) {
-    return [simpleTop("Full shabad", [...headIcons(), iconHead("copy", "Copy", hold(p)), iconHead("close", "Close", () => { S.full = false; draw(); })]),
-      el("main", "narrowcol simple", lineCards(tr, p)), ...menu];
-  }
-  const on = Date.now() < (S.ctl || 0), held = S.state && S.state.status === "held_user";
-  const page = el("div", "lfull");
-  if (on) page.append(el("div", "ltop", btn("ghost", () => { stopListening(); go("s_home"); }, "Stop"),
-    btn("lpill" + (held || micOff() ? " off" : ""), () => { showButtons(); if (held) send({ cmd: "hold", on: false }); else if (micOff()) listen(); else stopListening(); draw(); },
-      held ? "Paused" : micOff() ? "Not listening" : "\u25cf Following"),
-    el("div", "icons", ...headIcons())));
-  // the Gurmukhi is always here; then the English letters and the meaning, as chosen in Settings
-  const words = el("button", "lwords", el("div", "g", pa(l.g)), SIMPLE.roman && l.tr ? el("div", "t", l.tr) : null, SIMPLE.meaning && l.en ? el("div", "e", l.en) : null);
-  words.type = "button";
-  page.append(holdable(words, () => { if (on) S.ctl = 0; else showButtons(); draw(); }, hold(p)));
-  if (on) {
-    const step = (cmd) => () => { showButtons(); send(cmd); draw(); };
-    page.append(el("div", "lctl",
-      el("div", "lsteps", btn("", step({ cmd: "step", delta: -1 }), "\u2039"), btn("wide", step({ cmd: "hold", on: !held }), held ? "Carry on" : "Pause"), btn("", step({ cmd: "step", delta: 1 }), "\u203a")),
-      el("div", "lbar2", btn("gold", () => { S.ctl = 0; send({ cmd: "reset" }); listen(); draw(); }, "Start again"),
-        btn("", () => { showButtons(); restartListening(); draw(); }, "Restart listening"),
-        btn("", () => go("s_tv"), icon("cast"), el("small", "", "Cast")))));
-  }
-  if (on) page.append(el("div", "lfootf", btn("lwhole", () => { S.full = true; S.ctl = 0; draw(); }, "Full shabad")));
-  return [page, ...menu];
-}
-function sTv() {
-  if (PHONE) return [simpleTop("Show on a TV", backTo("s_home")), el("main", "narrowcol simple", el("p", "", "Start casting from the laptop: Advanced, Screens."))];
-  send({ cmd: "cast_scan" });
-  return [simpleTop("Show on a TV", backTo("s_home")), el("main", "narrowcol simple", el("h1", "", "Choose a screen"),
-    el("p", "", "This computer and the TV need to be on the same Wi-Fi."),
-    borrow("#castNow", "old"), borrow("#castList", "old"), borrow("#castNote", "old"),
-    btn("btn", () => click("#castOther"), el("div", "en only", "Other screens")))];
 }
 const PRAYERS = [[1, "Morning"], [2, "Morning"], [12, "For peace of mind"], [7, "Evening"], [5, "Morning"], [4, "For protection"], [11, "Bedtime"], [15, "By Guru Tegh Bahadur Ji"]];
 function sPrayers() {
@@ -3373,21 +3256,15 @@ function sEarlier() {
     return { g: it.title };
   };
   return [simpleTop("History", [homeButton(), iconHead("back", "Back", () => go(S.hfrom || homeView())), PHONE ? null : iconHead("search", "Search", openSearch)].filter(Boolean)), el("main", "narrowcol simple", el("h1", "", "Today"),
-    ...S.history.slice(0, 30).map((it) => btn("sline card", () => { send(it.kind === "bani" ? { cmd: "show", bani_id: it.bani_id, key: it.key } : { cmd: "show", sid: it.sid, key: it.key }); const mode = localStorage.getItem("gl-mode"); go(mode === "simple" ? (it.kind === "bani" ? "s_read" : "s_live") : mode === "auto" ? "auto" : it.kind === "bani" ? "bani" : "kirtan"); },
-      ...(localStorage.getItem("gl-mode") === "simple" ? words(lineFor(it)) : [el("div", "sg", pa(lineFor(it).g))]))),
+    ...S.history.slice(0, 30).map((it) => btn("sline card", () => { send(it.kind === "bani" ? { cmd: "show", bani_id: it.bani_id, key: it.key } : { cmd: "show", sid: it.sid, key: it.key }); go(gauto() ? "auto" : it.kind === "bani" ? "bani" : "kirtan"); },
+      el("div", "sg", pa(lineFor(it).g)))),
     el("p", "", "Everything it finds is kept here, on this computer only."))];
 }
 function sSettings() {
-  const simple = !gauto();
-  const onoff = (label, key) => el("div", "arow", el("div", "lab", label), onOff(() => SIMPLE[key], () => { SIMPLE[key] = !SIMPLE[key]; keepSimple(); }));
   const card = (label, sub, f) => btn("arow card", f, el("div", "lab", label, sub), el("span", "go", "\u203a"));
   const group = (name) => el("div", "lgroup", name);
-  const items = [card("Mode", el("small", "", (simple ? "Simple Auto Mode" : "Gurdwara Auto") + ". Tap to change"), () => go("modes"))];
-  if (simple) items.push(group("Words on screen"),
-    el("div", "arow", el("div", "lab", "Text size"), el("div", "group", ...["small", "normal", "large"].map((v) =>
-      btn("pick" + (SIMPLE.size === v ? " on" : ""), () => { SIMPLE.size = v; keepSimple(); }, v[0].toUpperCase() + v.slice(1))))),
-    onoff("Gurmukhi script", "gurmukhi"), onoff("Transliteration", "roman"), onoff("Translation", "meaning"));
-  if (!simple && !PHONE) items.push(group("Sound and screens"),
+  const items = [card("Mode", el("small", "", (gauto() ? "Gurdwara Simple" : "Gurdwara Advanced") + ". Tap to change"), () => go("modes"))];
+  if (!PHONE) items.push(group("Sound and screens"),
     card("Microphone and sound level", null, () => openPane("sound")),
     card("Projector, TV and livestream", live(el("small"), (n) => text(n, q1("#projClose").hidden ? "Projector is off" : "Projector is on")), () => openPane("screens")),
     el("div", "arow", el("div", "lab", "Dark mode"), onOff(() => { const i = q1('[data-set="day"]'); return i && !i.checked; }, () => click('[data-set="day"]'))));
@@ -3395,7 +3272,7 @@ function sSettings() {
   if (!PHONE) items.push(card("Check for updates", live(el("small"), (n) => text(n, q1("#updText").textContent.replace(/(version [\w.\-]*\w)/, "$1 beta"))), () => click("#updCheck")));
   return [simpleTop("Settings", [iconHead("back", "Back", () => go(S.from && S.from !== "s_settings" ? S.from : homeView()))]), el("main", "narrowcol simple", ...items)];
 }
-Object.assign(VIEWS, { adv, modes, auto, s_home: sHome, s_live: sLive, s_tv: sTv, s_prayers: sPrayers, s_read: sRead, a_full: aFull, s_earlier: sEarlier, s_settings: sSettings });
+Object.assign(VIEWS, { adv, modes, auto, s_prayers: sPrayers, s_read: sRead, a_full: aFull, s_earlier: sEarlier, s_settings: sSettings });
 
 // a newer version has been fetched: say so, and offer to restart into it
 function updateStrip() {
@@ -3415,7 +3292,7 @@ function draw() {
   const st = S.state || {}, tr = track();
   const sig = !!S.screens + "/" + (S.ver || "") + "/" + (S.upd || "") + "/" + (S.view === "adv" ? JSON.stringify(["adv", S.tab, S.textTab, S.searchTab, S.lang]) : JSON.stringify([narrow(), S.view, S.lang, S.angView, S.angData && S.angData.ang, S.moreBanis, micOff(), weak(), S.screens, st.status, st.pos, st.last_pos, st.track_id,
     st.akv, st.suggestion, (st.candidates || []).map((c) => c.sid), tr && tr.lines.length, tr && tr.lines[0] && tr.lines[0].g,
-    S.history.map((h) => h.key), S.funeral && [S.funeral.on, S.funeral.step, S.funeral.waiting, S.funeral.steps.map((s) => s.skipped)], S.banis.length, S.state && S.state.status, localStorage.getItem("gl-simple"), localStorage.getItem("gl-mode"), S.full, S.copyAt, Date.now() < (S.ctl || 0)]));
+    S.history.map((h) => h.key), S.funeral && [S.funeral.on, S.funeral.step, S.funeral.waiting, S.funeral.steps.map((s) => s.skipped)], S.banis.length, S.state && S.state.status, localStorage.getItem("gl-mode")]));
   if (sig === lastSig) return;
   lastSig = sig;
   const old = root.querySelector(".lines"), top = old ? old.scrollTop : 0;
@@ -3423,7 +3300,7 @@ function draw() {
   const fresh = [...VIEWS[S.view](), ...[updateStrip(), footer()].filter(Boolean)];
   [...root.childNodes].forEach((c) => { if (c !== air) c.remove(); });
   root.append(...fresh);
-  root.dataset.view = S.view; root.dataset.text = SIMPLE.size;
+  root.dataset.view = S.view;
   root.classList.toggle("narrow", narrow());
   const pill = narrow() && root.querySelector("header .pill");
   if (pill) { pill.classList.add("strip"); root.querySelector("header").after(pill); }
@@ -3487,8 +3364,11 @@ if (PHONE) root.classList.add("phone");
 // the menus are dark or light with the screen: the old page's Day mode box says which
 function tone() { const day = document.querySelector('[data-set="day"]'); root.classList.toggle("dk", !!day && !day.checked); }
 setInterval(tone, 300); tone();
+// the English listening mode went in 3.9.4 (it is the phone app now): who had it gets Gurdwara Simple
+if (localStorage.getItem("gl-mode") === "simple") localStorage.setItem("gl-mode", "auto");
+localStorage.removeItem("gl-simple");
 const started = localStorage.getItem("gl-mode");
-S.view = !started ? "modes" : started === "simple" ? "s_home" : started === "auto" ? "auto" : "home";
+S.view = !started ? "modes" : started === "auto" ? "auto" : "home";
 connect();
 draw();
 addEventListener("resize", draw);
